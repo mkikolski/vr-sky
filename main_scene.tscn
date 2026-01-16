@@ -1,0 +1,78 @@
+[gd_scene load_steps=11 format=3 uid="uid://wqgstrjhr7vo"]
+
+[ext_resource type="Shader" uid="uid://d0yt3hi3sfdhe" path="res://NebulaSky.gdshader" id="1_0f027"]
+[ext_resource type="Script" uid="uid://db8ihhlq2dmy" path="res://main_scene.gd" id="1_2c62f"]
+
+[sub_resource type="Gradient" id="Gradient_0f027"]
+offsets = PackedFloat32Array(0.21359223, 0.49029127, 1)
+colors = PackedColorArray(0, 0, 0, 1, 0.82727265, 0.82727265, 0.82727265, 1, 1, 1, 1, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_2c62f"]
+noise_type = 2
+frequency = 0.005
+fractal_lacunarity = 3.0
+fractal_gain = 0.6
+cellular_return_type = 5
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_gyfs4"]
+width = 1024
+height = 1024
+generate_mipmaps = false
+noise = SubResource("FastNoiseLite_2c62f")
+color_ramp = SubResource("Gradient_0f027")
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_0f027"]
+noise_type = 2
+seed = 2137
+frequency = 0.0151
+fractal_lacunarity = 3.0
+cellular_distance_function = 1
+cellular_return_type = 5
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_2c62f"]
+width = 1024
+height = 1024
+generate_mipmaps = false
+noise = SubResource("FastNoiseLite_0f027")
+seamless = true
+seamless_blend_skirt = 0.147
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_2c62f"]
+shader = ExtResource("1_0f027")
+shader_parameter/star_layers = 2
+shader_parameter/star_blend = 0.0999999977648
+shader_parameter/star_blend_depth = 0.2999999932944
+shader_parameter/flare_ratio = 0.0499999988824
+shader_parameter/star_heigth = 7.0
+shader_parameter/star_size = 10.0
+shader_parameter/twinkle_speed = 0.2
+shader_parameter/intensity = 0.4
+shader_parameter/nebula_color_adjust = Vector3(1, 1, 1)
+shader_parameter/nebula_tex = SubResource("NoiseTexture2D_2c62f")
+shader_parameter/nebula_mask = SubResource("NoiseTexture2D_gyfs4")
+shader_parameter/nebula_scale = 0.03
+shader_parameter/nebula_blend = 0.0499999988824
+shader_parameter/nebula_power = 1.1
+shader_parameter/nebula_layers = 3
+shader_parameter/lac = 0.1
+shader_parameter/sp = 0.004
+shader_parameter/hs = 0.5
+shader_parameter/control = 0.0
+
+[sub_resource type="Sky" id="Sky_0f027"]
+sky_material = SubResource("ShaderMaterial_2c62f")
+
+[sub_resource type="Environment" id="Environment_d5x1h"]
+background_mode = 2
+sky = SubResource("Sky_0f027")
+
+[node name="MainScene" type="Node3D"]
+script = ExtResource("1_2c62f")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_d5x1h")
+
+[node name="XROrigin3D" type="XROrigin3D" parent="."]
+
+[node name="XRCamera3D" type="XRCamera3D" parent="XROrigin3D"]
+fov = 87.1

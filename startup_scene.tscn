@@ -1,0 +1,73 @@
+[gd_scene load_steps=7 format=3 uid="uid://7ftxu3uq8iau"]
+
+[ext_resource type="Texture2D" uid="uid://di6y7e4aw3ygy" path="res://HDR_white_local_star.hdr" id="1_hp0tx"]
+[ext_resource type="Script" uid="uid://dvm1sa1h4d3sy" path="res://startup_scene.gd" id="1_xtwch"]
+
+[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_xtwch"]
+panorama = ExtResource("1_hp0tx")
+
+[sub_resource type="Sky" id="Sky_gyfs4"]
+sky_material = SubResource("PanoramaSkyMaterial_xtwch")
+
+[sub_resource type="Environment" id="Environment_q6700"]
+background_mode = 2
+sky = SubResource("Sky_gyfs4")
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_xtwch"]
+viewport_path = NodePath("SubViewport")
+
+[node name="StartupScene" type="Node3D"]
+script = ExtResource("1_xtwch")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_q6700")
+
+[node name="XROrigin3D" type="XROrigin3D" parent="."]
+current = true
+
+[node name="XRCamera3D" type="XRCamera3D" parent="XROrigin3D"]
+current = true
+fov = 87.1
+
+[node name="Sprite3D" type="Sprite3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -14.67366)
+texture = SubResource("ViewportTexture_xtwch")
+
+[node name="SubViewport" type="SubViewport" parent="."]
+size = Vector2i(1920, 1080)
+
+[node name="Control" type="Control" parent="SubViewport"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="SubViewport/Control"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.16470589, 0.16470589, 0.16470589, 0.38039216)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="SubViewport/Control/ColorRect"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Title" type="Label" parent="SubViewport/Control/ColorRect/VBoxContainer"]
+layout_mode = 2
+text = "Looking for master connection..."
+metadata/_edit_use_anchors_ = true
+
+[node name="Label" type="Label" parent="SubViewport/Control/ColorRect/VBoxContainer"]
+layout_mode = 2
+text = "Device address: xxx.xxx.xxx.xx"

@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://beceohbys1f75"]
+
+[node name="Ui" type="CanvasLayer"]
+
+[node name="Control" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="Control"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.16470589, 0.16470589, 0.16470589, 0.38039216)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Control/ColorRect"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Title" type="Label" parent="Control/ColorRect/VBoxContainer"]
+layout_mode = 2
+text = "Looking for master connection..."
+metadata/_edit_use_anchors_ = true
+
+[node name="Label" type="Label" parent="Control/ColorRect/VBoxContainer"]
+layout_mode = 2
+text = "Device address: xxx.xxx.xxx.xx"
